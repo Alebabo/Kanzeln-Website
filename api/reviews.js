@@ -54,9 +54,9 @@ export default async function handler(req, res) {
       headers: { 'X-Goog-Api-Key': key, 'X-Goog-FieldMask': 'rating,userRatingCount,reviews,googleMapsUri' }
     });
     if (!r.ok) throw new Error('details ' + r.status + ' ' + (await r.text()).slice(0, 300));
-    // Vercel-CDN hält die Antwort eine Woche; Browser nur 1 h.
+    // Vercel-CDN hält die Antwort eine Woche; Browser fragt jedes Mal beim CDN nach (kein Google-Aufruf).
     res.setHeader('Vercel-CDN-Cache-Control', 'max-age=' + WEEK + ', stale-while-revalidate=' + WEEK);
-    res.setHeader('Cache-Control', 'public, max-age=3600');
+    res.setHeader('Cache-Control', 'public, max-age=0, must-revalidate');
     return res.status(200).json(mapPlace(await r.json()));
   } catch (e) {
     console.error(e);
