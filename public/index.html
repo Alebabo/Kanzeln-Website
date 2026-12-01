@@ -1174,8 +1174,8 @@ summary:after{color:var(--bordeaux);background:rgba(207,174,166,.25);border-colo
   nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');burger.classList.remove('open');burger.setAttribute('aria-expanded','false');burger.setAttribute('aria-label','Menü öffnen')}));
 
   /* ===== Google-Rezensionen =====
-     NUR ECHTE Rezensionen aus dem Google-Unternehmensprofil eintragen (UWG).
-     placeholder:true entfernen, sobald echte Daten drinstehen. */
+     Werden automatisch über /api/reviews aus dem Google-Profil geladen.
+     REVIEWS unten nur als Notfall-Fallback, falls die API nicht erreichbar ist – NUR ECHTE Rezensionen (UWG). */
   const GOOGLE_PROFILE_URL = "https://g.page/r/CYTbQ-6yyDznEBM"; // Profil; Bewertungslink: https://g.page/r/CYTbQ-6yyDznEBM/review
   const GOOGLE_RATING = null;               // z. B. { score: 4.9, count: 37 }
   // Format: { name:"Vorname N.", stars:5, date:"vor 2 Wochen", text:"…" }
@@ -1190,44 +1190,44 @@ summary:after{color:var(--bordeaux);background:rgba(207,174,166,.25);border-colo
   const cardHtml=(r,i)=>'<div class="g-card__top"><span class="g-avatar" style="background:'+G_COLORS[i%G_COLORS.length]+'" aria-hidden="true">'+esc(r.name.trim()[0]||'?')+'</span><div><div class="g-name">'+esc(r.name)+(r.placeholder?'<span class="g-tag">Test</span>':'')+'</div><div class="g-meta">Google-Rezension</div></div>'+G_LOGO+'</div>'
     +'<div class="g-row">'+starsHtml(r.stars)+'<span class="g-date">'+esc(r.date)+'</span></div><p class="g-text">'+esc(r.text)+'</p>';
 
-  // Abschnitt
-  const grid=document.getElementById('reviews-grid'), reviewsSec=document.getElementById('rezensionen');
-  if(!REVIEWS.length){reviewsSec.hidden=true}
-  else{
-    grid.innerHTML=REVIEWS.map((r,i)=>'<article class="g-card">'+cardHtml(r,i)+'</article>').join('');
+  // Rezensionen anzeigen (Abschnitt + wechselnde Karte im Hero)
+  const grid=document.getElementById('reviews-grid'), reviewsSec=document.getElementById('rezensionen'), heroBox=document.getElementById('hero-review');
+  function renderReviews(list, rating, profileUrl){
+    if(!list.length){reviewsSec.hidden=true;heroBox.hidden=true;return}
+    reviewsSec.hidden=false;heroBox.hidden=false;
+    grid.innerHTML=list.map((r,i)=>(r.url?'<a class="g-card" href="'+esc(r.url)+'" target="_blank" rel="noopener">':'<article class="g-card">')+cardHtml(r,i)+(r.url?'</a>':'</article>')).join('');
     const sum=document.getElementById('reviews-summary');
-    sum.innerHTML=GOOGLE_RATING?'<b>'+String(GOOGLE_RATING.score).replace('.',',')+'</b>'+starsHtml(GOOGLE_RATING.score)+'<span>'+GOOGLE_RATING.count+' Google-Rezensionen</span>':'<span>Google-Rezensionen</span>';
-    if(GOOGLE_PROFILE_URL){const m=document.getElementById('reviews-more');m.href=GOOGLE_PROFILE_URL;m.hidden=false}
+    sum.innerHTML=rating?'<b>'+Number(rating.score).toFixed(1).replace('.',',')+'</b>'+starsHtml(rating.score)+'<span>'+rating.count+' Google-Rezension'+(rating.count===1?'':'en')+'</span>':'<span>Google-Rezensionen</span>';
+    if(profileUrl){const m=document.getElementById('reviews-more');m.href=profileUrl;m.hidden=false}
     const tgl=document.getElementById('reviews-toggle'), VISIBLE=3;
-    if(REVIEWS.length>VISIBLE){
-      const rest=REVIEWS.length-VISIBLE;
+    if(list.length>VISIBLE){
+      const rest=list.length-VISIBLE;
       tgl.textContent='Mehr anzeigen ('+rest+')';tgl.hidden=false;
-      tgl.addEventListener('click',()=>{
+      tgl.onclick=()=>{
         const open=grid.classList.toggle('is-expanded');
         tgl.setAttribute('aria-expanded',String(open));
         tgl.textContent=open?'Weniger anzeigen':'Mehr anzeigen ('+rest+')';
         [...grid.children].slice(VISIBLE).forEach(c=>c.classList.toggle('is-revealed',open));
         if(!open)reviewsSec.scrollIntoView({behavior:'smooth',block:'start'});
-      });
+      };
     }
-  }
-
-  // Hero-Karte, wechselt alle 5 s
-  const heroBox=document.getElementById('hero-review');
-  if(!REVIEWS.length){heroBox.hidden=true}
-  else{
-    // Zwei übereinanderliegende Karten -> weiches Überblenden (Crossfade)
+    // Hero-Karte: zwei übereinanderliegende Karten -> weiches Überblenden (Crossfade)
     heroBox.innerHTML='<div class="hero-review__stack"><div class="g-card is-on"></div><div class="g-card"></div></div>';
     const layers=[...heroBox.querySelectorAll('.g-card')];
     let hi=0, front=0, ht;
     const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    layers[0].innerHTML=cardHtml(REVIEWS[0],0);
-    const go=i=>{const back=1-front;layers[back].innerHTML=cardHtml(REVIEWS[i],i);layers[back].classList.add('is-on');layers[front].classList.remove('is-on');front=back;hi=i};
-    const start=()=>{clearInterval(ht);if(REVIEWS.length>1&&!reduce)ht=setInterval(()=>go((hi+1)%REVIEWS.length),5500)};
-    heroBox.addEventListener('mouseenter',()=>clearInterval(ht));
-    heroBox.addEventListener('mouseleave',start);
+    layers[0].innerHTML=cardHtml(list[0],0);
+    const go=i=>{const back=1-front;layers[back].innerHTML=cardHtml(list[i],i);layers[back].classList.add('is-on');layers[front].classList.remove('is-on');front=back;hi=i};
+    const start=()=>{clearInterval(ht);if(list.length>1&&!reduce)ht=setInterval(()=>go((hi+1)%list.length),5500)};
+    heroBox.onmouseenter=()=>clearInterval(ht);
+    heroBox.onmouseleave=start;
     start();
   }
+  renderReviews(REVIEWS, GOOGLE_RATING, GOOGLE_PROFILE_URL);
+  // Echte Rezensionen live aus dem Google-Profil (über /api/reviews, siehe api/reviews.js)
+  fetch('/api/reviews').then(r=>r.ok?r.json():null).then(d=>{
+    if(d&&d.reviews&&d.reviews.length)renderReviews(d.reviews, d.rating&&d.rating.count?d.rating:null, GOOGLE_PROFILE_URL||d.url);
+  }).catch(()=>{});
 </script>
 </body>
 </html>

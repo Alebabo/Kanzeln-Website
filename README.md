@@ -29,6 +29,22 @@ Nach Änderungen in `src/` `npm run build` ausführen und `public/` mit committe
 - [ ] Logo-Datei
 - [ ] Impressum & Datenschutz: Entwürfe in `src/impressum.html` / `src/datenschutz.html` – [Platzhalter] füllen und prüfen lassen
 - [x] „Mehr erfahren“ öffnet die passende FAQ-Antwort (Unterseiten optional später)
-- [ ] Echte Google-Rezensionen eintragen (`REVIEWS`, `GOOGLE_RATING`) – Testeinträge entfernt
+- [ ] Google-Rezensionen: `GOOGLE_PLACES_API_KEY` in Vercel setzen (siehe unten) – dann erscheinen sie automatisch
+
+## Google-Rezensionen
+
+`api/reviews.js` (Vercel-Funktion, erreichbar unter `/api/reviews`) holt Bewertung und Rezensionen
+über die offizielle Google Places API (New) und speichert sie 24 h im Vercel-CDN. Die Seite lädt sie von dort;
+Besucher verbinden sich nicht mit Google. Ohne Schlüssel bleibt der Rezensionsbereich einfach ausgeblendet.
+
+Einrichtung (einmalig):
+1. console.cloud.google.com → Projekt anlegen → Abrechnung aktivieren (Places API hat ein monatliches Freikontingent; bei 1 Abruf/Tag praktisch kostenlos).
+2. „APIs & Dienste“ → Bibliothek → **Places API (New)** aktivieren.
+3. „Anmeldedaten“ → API-Schlüssel erstellen → Einschränken auf *Places API (New)*.
+4. Vercel → Projekt → Settings → Environment Variables: `GOOGLE_PLACES_API_KEY` = Schlüssel. Optional `GOOGLE_PLACE_ID`
+   (steht nach dem ersten Abruf im Vercel-Log der Funktion; spart eine Abfrage).
+5. Neu deployen.
+
+Hinweis: Google liefert über die API höchstens 5 Rezensionen (die „relevantesten“).
 - [x] Schriften lokal gehostet (`public/assets/fonts`), keine Verbindung zu Google Fonts
 - [x] Passwortschutz entfernt
