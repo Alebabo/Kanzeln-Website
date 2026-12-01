@@ -9,7 +9,7 @@ Live: https://kanzen-aesthetics.de (Vercel-Projekt `coming-soon`)
 |---|---|
 | `src/index.html` | **Hier wird gearbeitet.** Die eigentliche Website (HTML/CSS/JS in einer Datei). |
 | `scripts/build.mjs` | Kopiert `src/` nach `public/` (läuft automatisch bei Vercel). |
-| `src/impressum.html`, `src/datenschutz.html`, `src/legal.css` | Rechtstexte – werden beim Build unverschlüsselt nach `public/` kopiert. |
+| `src/impressum.html`, `src/agb.html`, `src/datenschutz.html`, `src/legal.css` | Rechtstexte – werden beim Build unverschlüsselt nach `public/` kopiert. |
 | `public/index.html` | Build-Ergebnis – wird deployed. Nicht von Hand bearbeiten. |
 
 ## Workflow
