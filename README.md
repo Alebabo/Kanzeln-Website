@@ -34,7 +34,7 @@ Nach Änderungen in `src/` `npm run build` ausführen und `public/` mit committe
 ## Google-Rezensionen
 
 `api/reviews.js` (Vercel-Funktion, erreichbar unter `/api/reviews`) holt Bewertung und Rezensionen
-über die offizielle Google Places API (New) und speichert sie 24 h im Vercel-CDN. Die Seite lädt sie von dort;
+über die offizielle Google Places API (New) und speichert sie 7 Tage im Vercel-CDN (≈ 1 Abfrage pro Woche, nur 4-/5-Sterne-Rezensionen mit Text). Die Seite lädt sie von dort;
 Besucher verbinden sich nicht mit Google. Ohne Schlüssel bleibt der Rezensionsbereich einfach ausgeblendet.
 
 Einrichtung (einmalig):

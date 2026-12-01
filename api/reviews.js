@@ -3,10 +3,13 @@
 // Benötigt in Vercel (Settings → Environment Variables):
 //   GOOGLE_PLACES_API_KEY  – API-Schlüssel mit aktivierter "Places API (New)"
 //   GOOGLE_PLACE_ID        – optional; fehlt sie, wird das Profil per Textsuche gefunden
-// Antwort wird 24 h im Vercel-CDN zwischengespeichert (≈ 1 Google-Abfrage pro Tag).
+// Antwort wird 7 Tage im Vercel-CDN zwischengespeichert (≈ 1 Google-Abfrage pro Woche).
+// Ausgegeben werden nur 4-/5-Sterne-Rezensionen mit Text, beste zuerst.
 
 const SEARCH_QUERY = 'Kanzen. Signature Beauty, Schwarzwaldstr. 29, 60528 Frankfurt am Main';
 const API = 'https://places.googleapis.com/v1';
+const MIN_STARS = 4;
+const WEEK = 7 * 24 * 60 * 60;
 
 async function findPlaceId(key) {
   const r = await fetch(API + '/places:searchText', {
@@ -34,7 +37,8 @@ export function mapPlace(p) {
         text: (v.text?.text || v.originalText?.text || '').trim(),
         url: v.googleMapsUri || null
       }))
-      .filter(v => v.stars > 0)
+      .filter(v => v.stars >= MIN_STARS && v.text)
+      .sort((a, b) => b.stars - a.stars || b.text.length - a.text.length)
   };
 }
 
@@ -50,7 +54,9 @@ export default async function handler(req, res) {
       headers: { 'X-Goog-Api-Key': key, 'X-Goog-FieldMask': 'rating,userRatingCount,reviews,googleMapsUri' }
     });
     if (!r.ok) throw new Error('details ' + r.status + ' ' + (await r.text()).slice(0, 300));
-    res.setHeader('Cache-Control', 'public, s-maxage=86400, stale-while-revalidate=604800');
+    // Vercel-CDN hält die Antwort eine Woche; Browser nur 1 h.
+    res.setHeader('Vercel-CDN-Cache-Control', 'max-age=' + WEEK + ', stale-while-revalidate=' + WEEK);
+    res.setHeader('Cache-Control', 'public, max-age=3600');
     return res.status(200).json(mapPlace(await r.json()));
   } catch (e) {
     console.error(e);
