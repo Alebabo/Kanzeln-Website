@@ -884,6 +884,9 @@ html,body{overscroll-behavior:none;overflow-x:clip}
 .reviews__actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;margin-top:28px}
 .reviews__actions .reviews__more{margin-top:0}
 .reviews__toggle{font:600 .68rem/1 "DM Sans",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);background:rgba(245,239,233,.6);border:1px solid var(--line);border-radius:999px;padding:13px 22px;cursor:pointer;transition:background .25s ease,border-color .25s ease}
+a.g-card{display:block;text-decoration:none;color:#202124;cursor:pointer;transition:box-shadow .25s ease,transform .25s ease}
+.reviews__grid a.g-card:hover,.reviews__grid a.g-card:focus-visible{box-shadow:0 2px 4px rgba(60,64,67,.2),0 6px 18px rgba(60,64,67,.18);transform:translateY(-2px)}
+.hero-review a.g-card:hover{box-shadow:0 2px 4px rgba(60,64,67,.2),0 6px 18px rgba(60,64,67,.18)}
 .reviews__toggle:hover{background:#f5efe9;border-color:#cfaea6}
 @media (max-width:640px){.reviews__toggle{width:100%}}
 @media (prefers-reduced-motion:reduce){.reviews__grid .g-card.is-revealed{animation:none}}
@@ -1195,7 +1198,10 @@ summary:after{color:var(--bordeaux);background:rgba(207,174,166,.25);border-colo
   function renderReviews(list, rating, profileUrl){
     if(!list.length){reviewsSec.hidden=true;heroBox.hidden=true;return}
     reviewsSec.hidden=false;heroBox.hidden=false;
-    grid.innerHTML=list.map((r,i)=>(r.url?'<a class="g-card" href="'+esc(r.url)+'" target="_blank" rel="noopener">':'<article class="g-card">')+cardHtml(r,i)+(r.url?'</a>':'</article>')).join('');
+    // Jede Karte öffnet die Rezension auf Google (neuer Tab); Fallback: Google-Profil
+    const linkOf=r=>r.url||profileUrl||'';
+    const LINK_ATTR=' target="_blank" rel="noopener" title="Rezension auf Google ansehen"';
+    grid.innerHTML=list.map((r,i)=>(linkOf(r)?'<a class="g-card" href="'+esc(linkOf(r))+'"'+LINK_ATTR+'>':'<article class="g-card">')+cardHtml(r,i)+(linkOf(r)?'</a>':'</article>')).join('');
     const sum=document.getElementById('reviews-summary');
     sum.innerHTML=rating?'<b>'+Number(rating.score).toFixed(1).replace('.',',')+'</b>'+starsHtml(rating.score)+'<span>'+rating.count+' Google-Rezension'+(rating.count===1?'':'en')+'</span>':'<span>Google-Rezensionen</span>';
     if(profileUrl){const m=document.getElementById('reviews-more');m.href=profileUrl;m.hidden=false}
@@ -1212,12 +1218,13 @@ summary:after{color:var(--bordeaux);background:rgba(207,174,166,.25);border-colo
       };
     }
     // Hero-Karte: zwei übereinanderliegende Karten -> weiches Überblenden (Crossfade)
-    heroBox.innerHTML='<div class="hero-review__stack"><div class="g-card is-on"></div><div class="g-card"></div></div>';
+    heroBox.innerHTML='<div class="hero-review__stack"><a class="g-card is-on"'+LINK_ATTR+'></a><a class="g-card"'+LINK_ATTR+' tabindex="-1"></a></div>';
     const layers=[...heroBox.querySelectorAll('.g-card')];
     let hi=0, front=0, ht;
     const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    layers[0].innerHTML=cardHtml(list[0],0);
-    const go=i=>{const back=1-front;layers[back].innerHTML=cardHtml(list[i],i);layers[back].classList.add('is-on');layers[front].classList.remove('is-on');front=back;hi=i};
+    const fill=(el,i)=>{el.innerHTML=cardHtml(list[i],i);const u=linkOf(list[i]);if(u)el.href=u;else el.removeAttribute('href')};
+    fill(layers[0],0);
+    const go=i=>{const back=1-front;fill(layers[back],i);layers[back].classList.add('is-on');layers[back].removeAttribute('tabindex');layers[front].classList.remove('is-on');layers[front].setAttribute('tabindex','-1');front=back;hi=i};
     const start=()=>{clearInterval(ht);if(list.length>1&&!reduce)ht=setInterval(()=>go((hi+1)%list.length),5500)};
     heroBox.onmouseenter=()=>clearInterval(ht);
     heroBox.onmouseleave=start;
