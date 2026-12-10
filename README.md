@@ -1,4 +1,4 @@
-# Kanzen Signature Beauty – Website
+# Kanzen Aesthetics – Website
 
 Statische One-Page-Website für Kanzen (Laser-Haarentfernung & Hautbehandlungen, Frankfurt).
 Live: https://kanzen-aesthetics.de (Vercel-Projekt `coming-soon`)
