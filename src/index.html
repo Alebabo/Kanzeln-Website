@@ -929,10 +929,10 @@ summary:after{color:var(--bordeaux);background:rgba(207,174,166,.25);border-colo
 :focus-visible{outline-color:var(--bordeaux)}
 
 /* ===== Drei Behandlungen (Laser-Haarentfernung, Carbon Peel, Microneedling) ===== */
-/* Fotos: Unsplash-Lizenz – carbon-peel.webp (photo-1570172619644), dermaplaning.webp (photo-1552693673), microneedling.webp (photo-1761718210089), laser-haarentfernung.webp (photo-1700760933574) */
+/* Behandlungsfotos (behandlung-*.webp) stammen von Kanzen. */
 .photo--carbon{--photo:url('/assets/carbon-peel.webp');--pos:38% 45%}
-.photo--needling{--photo:url('/assets/microneedling.webp');--pos:35% 55%}
-.photo--laserleg{--photo:url('/assets/laser-haarentfernung.webp');--pos:62% 62%}
+.photo--needling{--photo:url('/assets/behandlung-microneedling.webp');--pos:55% 50%}
+.photo--laserleg{--photo:url('/assets/behandlung-laser.webp');--pos:45% 60%}
 .about__image.photo--detail{--pos:50% 50%}
 .services{grid-template-columns:repeat(3,1fr);gap:22px}
 @media(max-width:1050px){.services{grid-template-columns:repeat(3,1fr);gap:14px}.service__photo{aspect-ratio:4/4.4}}
@@ -982,7 +982,7 @@ summary:after{color:var(--bordeaux);background:rgba(207,174,166,.25);border-colo
 @media(max-width:700px){.hero__kicker{font-size:.62rem;margin-bottom:10px}}
 
 /* ===== Dez 2026: Dermaplaning, Ausblick, Porträt, Studio-Galerie ===== */
-.photo--derma{--pos:62% 40%}
+.photo--derma{--pos:45% 50%}
 .photo--portrait{--pos:50% 22%}
 .services__soon{margin:34px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;font:400 1.05rem/1.4 var(--serif);color:var(--ink)}
 .services__soon span{font:600 .64rem "DM Sans",sans-serif;letter-spacing:.17em;text-transform:uppercase;color:var(--bordeaux);border:1px solid var(--rose);border-radius:999px;padding:7px 13px;background:rgba(245,239,233,.6)}
@@ -1050,15 +1050,15 @@ summary:after{color:var(--bordeaux);background:rgba(207,174,166,.25);border-colo
       </div>
       <div class="services">
         <article class="service">
-          <div class="service__photo photo photo--laserleg"><img class="photo__img" src="/assets/laser-haarentfernung.webp" alt="Laser-Haarentfernung am Bein mit dem Laser-Handstück" width="1200" height="1500" loading="lazy" decoding="async"><span class="service__number">01 / 03</span></div>
+          <div class="service__photo photo photo--laserleg"><img class="photo__img" src="/assets/behandlung-laser.webp" alt="Laser-Haarentfernung am Bein mit dem Diodenlaser-Handstück, Kundin mit Schutzbrille" width="1199" height="1312" loading="lazy" decoding="async"><span class="service__number">01 / 03</span></div>
           <div class="service__body"><h3>Laser-Haarentfernung</h3><p>Für ein langanhaltend glattes Hautgefühl – Zone für Zone auf deine Haut und dein Haar abgestimmt.</p><a class="service__link" href="#faq-laser">Mehr erfahren <span></span></a></div>
         </article>
         <article class="service">
-          <div class="service__photo photo photo--needling"><img class="photo__img" src="/assets/microneedling.webp" alt="Pflegende Maske nach einer Microneedling-Gesichtsbehandlung" width="1200" height="1800" loading="lazy" decoding="async"><span class="service__number">02 / 03</span></div>
+          <div class="service__photo photo photo--needling"><img class="photo__img" src="/assets/behandlung-microneedling.webp" alt="Microneedling-Behandlung im Gesicht mit dem Microneedling-Pen" width="1254" height="1254" loading="lazy" decoding="async"><span class="service__number">02 / 03</span></div>
           <div class="service__body"><h3>Microneedling mit Lichttherapie</h3><p>Feinste Mikroimpulse, gefolgt von beruhigendem LED-Licht – für ein frischer und ebenmäßiger wirkendes Hautbild.</p><a class="service__link" href="#faq-needling">Mehr erfahren <span></span></a></div>
         </article>
         <article class="service">
-          <div class="service__photo photo photo--derma"><img class="photo__img" src="/assets/dermaplaning.webp" alt="Dermaplaning: sanftes Abtragen von Hautschüppchen und Flaumhärchen mit dem Spezialskalpell" width="1600" height="1064" loading="lazy" decoding="async"><span class="service__number">03 / 03</span></div>
+          <div class="service__photo photo photo--derma"><img class="photo__img" src="/assets/behandlung-dermaplaning.webp" alt="Dermaplaning: sanftes Abtragen von Hautschüppchen und Flaumhärchen mit dem Spezialskalpell" width="1199" height="1312" loading="lazy" decoding="async"><span class="service__number">03 / 03</span></div>
           <div class="service__body"><h3>Dermaplaning</h3><p>Sanftes Abtragen von Hautschüppchen und Flaumhärchen – für einen glatten, strahlenden Teint und ein ebenmäßiges Make-up-Finish.</p><a class="service__link" href="#faq-dermaplaning">Mehr erfahren <span></span></a></div>
         </article>
       </div>
