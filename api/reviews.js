@@ -90,6 +90,9 @@ export default async function handler(req, res) {
     });
     if (!r.ok) throw new Error('details ' + r.status + ' ' + (await r.text()).slice(0, 300));
     const newest = await fetchNewest(key, id);
+    const raw = await r.clone().json();
+    console.log('DEBUG main', JSON.stringify((raw.reviews||[]).map(v=>[v.authorAttribution?.displayName,v.rating,(v.text?.text||v.originalText?.text||'').length])));
+    console.log('DEBUG newest', JSON.stringify(newest.map(v=>[v.name,v.stars,v.text.length])));
     // Vercel-CDN hält die Antwort eine Woche; Browser fragt jedes Mal beim CDN nach (kein Google-Aufruf).
     res.setHeader('Vercel-CDN-Cache-Control', 'max-age=' + WEEK + ', stale-while-revalidate=' + WEEK);
     res.setHeader('Cache-Control', 'public, max-age=0, must-revalidate');
