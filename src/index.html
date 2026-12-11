@@ -998,6 +998,16 @@ summary:after{color:var(--bordeaux);background:rgba(207,174,166,.25);border-colo
 .studio__gallery--two{grid-template-columns:1fr 1fr;grid-template-rows:1fr;aspect-ratio:1.5}
 .studio__gallery--two .studio__shot .photo__img{--pos:50% 50%}
 @media(max-width:760px){.studio__gallery--two{aspect-ratio:1.25}}
+/* Studio-Galerie: jeweils das Foto, das auf diesem Gerät nicht im Startbild ist */
+.studio__gallery--swap{grid-template-columns:1fr 1fr;grid-template-rows:1fr;aspect-ratio:1.5}
+.studio__gallery--swap .shot--mob{display:none}
+@media(max-width:760px){
+  .studio__gallery--swap{aspect-ratio:auto;grid-template-rows:auto}
+  .studio__gallery--swap .shot--desk{display:none}
+  .studio__gallery--swap .shot--mob{display:block}
+  .studio__gallery--swap .studio__shot{aspect-ratio:3/4}
+  .studio__gallery--swap .shot--wide{grid-column:1 / -1;aspect-ratio:16/10}
+}
 </style>
 </head>
 <body>
@@ -1071,8 +1081,11 @@ summary:after{color:var(--bordeaux);background:rgba(207,174,166,.25);border-colo
         <p>Warme Materialien, klare Formen und eine ruhige Atmosphäre. Das Kanzen Studio ist bewusst so gestaltet, dass du für einen Moment aus dem Alltag heraustreten kannst.</p>
         <a class="text-link" href="#termin">Besuch vereinbaren </a>
       </div>
-      <div><div class="studio__gallery studio__gallery--two">
-        <div class="studio__shot photo"><img class="photo__img" src="/assets/studio-liege.webp" alt="Behandlungsliege und Lasergerät im Kanzen Studio" width="1086" height="1448" loading="lazy" decoding="async"></div>
+      <div><div class="studio__gallery studio__gallery--swap">
+        <!-- Laptop zeigt hier den ganzen Raum (Startbild = Sitzecke), Handy die Sitzecke (Startbild = ganzer Raum) -->
+        <div class="studio__shot photo shot--desk"><img class="photo__img" src="/assets/studio-raum.webp" alt="Der Behandlungsraum von Kanzen mit Behandlungsliege, Laser und Sitzecke am Fenster" width="1096" height="1436" loading="lazy" decoding="async"></div>
+        <div class="studio__shot photo shot--mob shot--wide"><img class="photo__img" src="/assets/studio-lounge.webp" alt="Sitzecke mit zwei Sesseln am Fenster im Kanzen Studio" width="1672" height="942" loading="lazy" decoding="async"></div>
+        <div class="studio__shot photo shot--mob"><img class="photo__img" src="/assets/studio-liege.webp" alt="Behandlungsliege und Lasergerät im Kanzen Studio" width="1086" height="1448" loading="lazy" decoding="async"></div>
         <div class="studio__shot photo"><img class="photo__img" src="/assets/studio-detail.webp" alt="Marmorwand, Handtuchwagen und Blumen im Kanzen Studio" width="1091" height="1442" loading="lazy" decoding="async"></div>
       </div><div class="studio__note">Kanzen Aesthetics · Frankfurt</div></div>
     </div>
