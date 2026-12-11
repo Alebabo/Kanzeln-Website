@@ -994,6 +994,10 @@ summary:after{color:var(--bordeaux);background:rgba(207,174,166,.25);border-colo
 /* Hero: echte Studiofotos (Laptop: Sitzecke, Handy: ganzer Raum) */
 .hero__photo{--pos:50% 62%}
 @media(max-width:760px){.hero__photo{--pos:50% 70%}}
+/* Studio-Galerie: zwei Hochformat-Fotos (Raum + Sitzecke sind schon im Startbild) */
+.studio__gallery--two{grid-template-columns:1fr 1fr;grid-template-rows:1fr;aspect-ratio:1.5}
+.studio__gallery--two .studio__shot .photo__img{--pos:50% 50%}
+@media(max-width:760px){.studio__gallery--two{aspect-ratio:1.25}}
 </style>
 </head>
 <body>
@@ -1067,9 +1071,8 @@ summary:after{color:var(--bordeaux);background:rgba(207,174,166,.25);border-colo
         <p>Warme Materialien, klare Formen und eine ruhige Atmosphäre. Das Kanzen Studio ist bewusst so gestaltet, dass du für einen Moment aus dem Alltag heraustreten kannst.</p>
         <a class="text-link" href="#termin">Besuch vereinbaren </a>
       </div>
-      <div><div class="studio__gallery">
-        <div class="studio__shot studio__shot--main photo"><img class="photo__img" src="/assets/studio-raum.webp" alt="Der Behandlungsraum von Kanzen in Frankfurt-Niederrad mit Behandlungsliege, Laser und Sitzecke am Fenster" width="1096" height="1436" loading="lazy" decoding="async"></div>
-        <div class="studio__shot photo"><img class="photo__img" src="/assets/studio-lounge.webp" alt="Gemütliche Sitzecke mit zwei Sesseln am Fenster" width="1672" height="942" loading="lazy" decoding="async"></div>
+      <div><div class="studio__gallery studio__gallery--two">
+        <div class="studio__shot photo"><img class="photo__img" src="/assets/studio-liege.webp" alt="Behandlungsliege und Lasergerät im Kanzen Studio" width="1086" height="1448" loading="lazy" decoding="async"></div>
         <div class="studio__shot photo"><img class="photo__img" src="/assets/studio-detail.webp" alt="Marmorwand, Handtuchwagen und Blumen im Kanzen Studio" width="1091" height="1442" loading="lazy" decoding="async"></div>
       </div><div class="studio__note">Kanzen Aesthetics · Frankfurt</div></div>
     </div>
